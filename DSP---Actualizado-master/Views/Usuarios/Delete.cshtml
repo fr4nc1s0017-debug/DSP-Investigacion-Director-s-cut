@@ -1,0 +1,29 @@
+﻿@model DSP.Models.Usuario
+
+@{
+    ViewData["Title"] = "Eliminar Usuario";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar Usuario</h2>
+
+<div class="alert alert-warning">
+    <p>¿Estás seguro de que deseas eliminar este usuario?</p>
+</div>
+
+<div class="card p-3">
+    <h4>@Model.Nombre</h4>
+    <p><strong>Correo:</strong> @Model.Correo</p>
+    <p><strong>Teléfono:</strong> @Model.Telefono</p>
+    <p><strong>Dirección:</strong> @Model.Direccion</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+
+    <!-- Importante: el controlador recibe int id, así que mandamos name="id" -->
+    <input type="hidden" name="id" value="@Model.UsuarioId" />
+
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>

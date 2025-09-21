@@ -1,0 +1,112 @@
+﻿@model DSP.Models.Pedido
+@{
+    var usuarios = ViewBag.Usuarios as List<DSP.Models.Usuario>;
+    var libros = ViewBag.Libros as List<DSP.Models.Libro>;
+    Layout = "~/Views/Shared/_Layout.cshtml";
+    ViewData["Title"] = "Realizar Pedido";
+}
+
+<h2>Factura - Realizar Pedido</h2>
+
+<div asp-validation-summary="All" class="text-danger"></div>
+
+<form asp-action="RealizarPedido" method="post">
+    @Html.AntiForgeryToken()
+
+    <div class="mb-3">
+        <label class="form-label">Cliente</label>
+        <select asp-for="UsuarioId" class="form-select" required>
+            <option value="">-- Seleccione un cliente --</option>
+            @foreach (var u in usuarios)
+            {
+                <option value="@u.UsuarioId">@u.Nombre (@u.Correo)</option> 
+            }
+        </select>
+        <span asp-validation-for="UsuarioId" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label class="form-label">Libro</label>
+        <select asp-for="LibroId" class="form-select" id="libroSelect" required>
+            <option value="">-- Seleccione un libro --</option>
+            @foreach (var l in libros)
+            {
+                <option value="@l.LibroId" 
+                        data-precio="@l.Precio" 
+                        data-stock="@l.Cantidad" 
+                        data-autor="@l.Autor.Nombre" 
+                        data-anio="@l.Anio"> 
+                    @l.Titulo
+                </option>
+            }
+        </select>
+        <span asp-validation-for="LibroId" class="text-danger"></span>
+    </div>
+
+    <div id="infoLibro" class="card p-3 mb-3" style="display:none;">
+        <p><strong>Autor:</strong> <span id="autorLibro"></span></p>
+        <p><strong>Año:</strong> <span id="anioLibro"></span></p>
+        <p><strong>Precio unitario:</strong> $<span id="precioLibro"></span></p>
+        <p><strong>Stock disponible:</strong> <span id="stockLibro"></span></p>
+    </div>
+
+    <div class="mb-3">
+        <label asp-for="Cantidad" class="form-label"></label>
+        <input asp-for="Cantidad" class="form-control" type="number" min="1" id="cantidadInput" required />
+        <span asp-validation-for="Cantidad" class="text-danger"></span>
+    </div>
+
+    <div class="mb-3">
+        <label>Total:</label>
+        <input type="text" id="total" class="form-control" readonly />
+    </div>
+
+    <button type="submit" class="btn btn-success">Confirmar Pedido</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+    <script>
+        const libroSelect = document.getElementById("libroSelect");
+        const cantidadInput = document.getElementById("cantidadInput");
+        const infoLibro = document.getElementById("infoLibro");
+        const precioSpan = document.getElementById("precioLibro");
+        const stockSpan = document.getElementById("stockLibro");
+        const autorSpan = document.getElementById("autorLibro");
+        const anioSpan = document.getElementById("anioLibro");
+        const totalInput = document.getElementById("total");
+
+        libroSelect?.addEventListener("change", function () {
+            const selected = libroSelect.options[libroSelect.selectedIndex];
+            if (selected.value) {
+                const precio = parseFloat(selected.getAttribute("data-precio"));
+                const stock = selected.getAttribute("data-stock");
+                const autor = selected.getAttribute("data-autor");
+                const anio = selected.getAttribute("data-anio");
+
+                precioSpan.textContent = precio.toFixed(2);
+                stockSpan.textContent = stock;
+                autorSpan.textContent = autor;
+                anioSpan.textContent = anio;
+
+                infoLibro.style.display = "block";
+                calcularTotal();
+            } else {
+                infoLibro.style.display = "none";
+                totalInput.value = "";
+            }
+        });
+
+        cantidadInput?.addEventListener("input", calcularTotal);
+
+        function calcularTotal() {
+            const selected = libroSelect?.options[libroSelect.selectedIndex];
+            if (selected && selected.value) {
+                const precio = parseFloat(selected.getAttribute("data-precio"));
+                const cantidad = parseInt(cantidadInput.value || "0");
+                totalInput.value = (cantidad * precio).toFixed(2);
+            }
+        }
+    </script>
+}

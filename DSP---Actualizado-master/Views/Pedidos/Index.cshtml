@@ -1,0 +1,61 @@
+﻿@model IEnumerable<dynamic>
+
+@{
+    ViewData["Title"] = "Pedidos";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Pedidos Realizados</h2>
+
+@if (TempData["Mensaje"] != null)
+{
+    <div class="alert alert-success alert-dismissible fade show" role="alert">
+        @TempData["Mensaje"]
+        <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+    </div>
+}
+
+<p>
+    <a asp-action="RealizarPedido" class="btn btn-primary">➕ Realizar Pedido</a>
+</p>
+
+<table class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Cliente</th>
+            <th>Libro</th>
+            <th>Cantidad</th>
+            <th>Precio Unitario</th>
+            <th>Total</th>
+            <th>Fecha</th>
+            <th>Estado</th>
+            <th>Acciones</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var p in Model)
+        {
+            <tr>
+                <td>@p.Usuario?.Nombre</td>
+                <td>@p.Libro?.Titulo</td>
+                <td>@p.Pedido.Cantidad</td>
+                <td>$@p.Pedido.PrecioUnitario</td>
+                <td>$@p.Pedido.Total</td>
+                <td>@p.Pedido.Fecha.ToString("dd/MM/yyyy")</td>
+                <td>@p.Pedido.Estado</td>
+                <td>
+                    <form asp-action="CambiarEstado" method="post" style="display:inline;">
+                        <input type="hidden" name="id" value="@p.Pedido.Id" />
+                        <button type="submit" name="estado" value="Entregado" class="btn btn-success btn-sm">Entregar</button>
+                        <button type="submit" name="estado" value="Cancelado" class="btn btn-danger btn-sm">Cancelar</button>
+                    </form>
+
+                    <form asp-action="Eliminar" method="post" style="display:inline;" onsubmit="return confirm('¿Seguro que desea eliminar este pedido?');">
+                        <input type="hidden" name="id" value="@p.Pedido.Id" />
+                        <button type="submit" class="btn btn-warning btn-sm">Eliminar</button>
+                    </form>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

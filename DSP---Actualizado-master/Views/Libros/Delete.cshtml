@@ -1,0 +1,28 @@
+﻿@model DSP.Models.Libro
+
+@{
+    ViewData["Title"] = "Eliminar Libro";
+    Layout = "~/Views/Shared/_Layout.cshtml";
+}
+
+<h2>Eliminar Libro</h2>
+
+<div class="alert alert-warning">
+    <strong>¿Seguro que deseas eliminar este libro?</strong>
+</div>
+
+<div class="card p-3 mb-3">
+    <h5>@Model.Titulo</h5>
+    <p><strong>Autor:</strong> @Model.Autor.Nombre</p>
+    <p><strong>Año:</strong> @Model.Anio</p>
+    <p><strong>ISBN:</strong> @Model.ISBN</p>
+    <p><strong>Cantidad:</strong> @Model.Cantidad</p>
+    <p><strong>Precio:</strong> $@Model.Precio</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    @Html.AntiForgeryToken()
+    <input type="hidden" asp-for="LibroId" />
+    <button type="submit" class="btn btn-danger">Eliminar</button>
+    <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+</form>
