@@ -1,12 +1,17 @@
-﻿@model IEnumerable<DSP.Models.Usuario>
+﻿@model IEnumerable<DSP.Models.Usuario> // El modelo es una lista de usuarios para mostrar en la tabla
 
 @{
+    // Título de la página y layout compartido
     ViewData["Title"] = "Usuarios";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <h2>Usuarios Registrados</h2>
 
+<!--
+    Muestra un mensaje temporal (por ejemplo, confirmación de acción)
+    Si TempData["Mensaje"] tiene contenido, se muestra como alerta Bootstrap
+-->
 @if (TempData["Mensaje"] != null)
 {
     <div class="alert alert-success alert-dismissible fade show" role="alert">
@@ -15,10 +20,17 @@
     </div>
 }
 
+<!--
+    Botón para crear un nuevo usuario, redirige a la acción Create
+-->
 <p>
     <a asp-action="Create" class="btn btn-primary">➕ Nuevo Usuario</a>
 </p>
 
+<!--
+    Tabla que muestra los datos de los usuarios registrados
+    Incluye acciones para editar y eliminar cada usuario
+-->
 <table class="table table-bordered table-striped">
     <thead>
         <tr>
@@ -38,7 +50,10 @@
                 <td>@usuario.Telefono</td>
                 <td>@usuario.Direccion</td>
                 <td>
-                   
+                    <!--
+                        Botón para editar el usuario, redirige a la acción Edit con el id del usuario
+                        Botón para eliminar el usuario, redirige a la acción Delete con el id del usuario
+                    -->
                     <a asp-action="Edit" asp-route-id="@usuario.UsuarioId" class="btn btn-warning btn-sm">Editar</a>
                     <a asp-action="Delete" asp-route-id="@usuario.UsuarioId" class="btn btn-danger btn-sm">Eliminar</a>
                 </td>

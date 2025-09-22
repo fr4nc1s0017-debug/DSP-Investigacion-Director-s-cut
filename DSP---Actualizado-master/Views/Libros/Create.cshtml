@@ -1,56 +1,73 @@
-﻿@model DSP.Models.Libro
+﻿@model DSP.Models.Libro // El modelo que representa los datos del libro a registrar
 
 @{
+    // Título de la página y el layout compartido
     ViewData["Title"] = "Registrar Libro";
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
 
 <h2>Registrar Libro</h2>
 
+<!--
+    Formulario para registrar un nuevo libro.
+    El método POST envía los datos al backend para su procesamiento.
+    asp-action="Create" indica la acción del controlador o handler Razor Page que recibirá los datos.
+-->
 <form asp-action="Create" method="post">
-    @Html.AntiForgeryToken()
+    @Html.AntiForgeryToken() <!-- Protege contra ataques CSRF, la verdad, es un extra...-->
 
+    <!-- Campo para el título del libro -->
     <div class="mb-3">
-        <label asp-for="Titulo" class="form-label"></label>
-        <input asp-for="Titulo" class="form-control" />
-        <span asp-validation-for="Titulo" class="text-danger"></span>
+        <label asp-for="Titulo" class="form-label"></label> <!-- Etiqueta vinculada al modelo -->
+        <input asp-for="Titulo" class="form-control" /> <!-- Input vinculado al modelo -->
+        <span asp-validation-for="Titulo" class="text-danger"></span> <!-- Mensaje de validación -->
     </div>
 
+    <!-- Campo para el ID del autor -->
     <div class="mb-3">
         <label asp-for="AutorId" class="form-label"></label>
         <input asp-for="AutorId" class="form-control" />
         <span asp-validation-for="AutorId" class="text-danger"></span>
     </div>
 
+    <!-- Campo para el año de publicación -->
     <div class="mb-3">
         <label asp-for="Anio" class="form-label"></label>
         <input asp-for="Anio" class="form-control" />
         <span asp-validation-for="Anio" class="text-danger"></span>
     </div>
 
+    <!-- Campo para el ISBN -->
     <div class="mb-3">
         <label asp-for="ISBN" class="form-label"></label>
         <input asp-for="ISBN" class="form-control" />
         <span asp-validation-for="ISBN" class="text-danger"></span>
     </div>
 
+    <!-- Campo para la cantidad de ejemplares -->
     <div class="mb-3">
         <label asp-for="Cantidad" class="form-label"></label>
         <input asp-for="Cantidad" class="form-control" />
         <span asp-validation-for="Cantidad" class="text-danger"></span>
     </div>
 
+    <!-- Campo para el precio del libro -->
     <div class="mb-3">
         <label asp-for="Precio" class="form-label"></label>
         <input asp-for="Precio" class="form-control" />
         <span asp-validation-for="Precio" class="text-danger"></span>
     </div>
 
+    <!-- Botón para enviar el formulario y guardar el libro -->
     <button type="submit" class="btn btn-success">Guardar</button>
+    <!-- Botón para cancelar y volver al listado de libros -->
     <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
 </form>
 
 @section Scripts {
+    <!--
+        Scripts de validación del lado del cliente.
+        Permiten mostrar errores de validación sin recargar la página.
+    -->
     <partial name="_ValidationScriptsPartial" />
-}
 }

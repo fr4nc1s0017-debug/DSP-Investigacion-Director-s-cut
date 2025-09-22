@@ -1,7 +1,4 @@
-﻿using System.Collections.Generic;
-using System.Reflection.Emit;
-using DSP.Models;
-using Microsoft.EntityFrameworkCore;
+﻿using Microsoft.EntityFrameworkCore;
 
 namespace DSP.Data
 {
@@ -11,12 +8,13 @@ namespace DSP.Data
             : base(options)
         { }
 
-        // DbSets para las entidades
-        public DbSet<Usuario> Usuarios { get; set; }
-        public DbSet<Libro> Libros { get; set; }
-        public DbSet<Autor> Autores { get; set; }
-        public DbSet<Pedido> Pedidos { get; set; }
-        public DbSet<DetallePedido> DetallePedidos { get; set; }
+        // DbSets representan las tablas de la base de datos.
+        // Cada propiedad permite consultar y modificar la entidad correspondiente.
+        public DbSet<Usuario> Usuarios { get; set; }      // Tabla de usuarios/clientes
+        public DbSet<Libro> Libros { get; set; }          // Tabla de libros
+        public DbSet<Autor> Autores { get; set; }         // Tabla de autores
+        public DbSet<Pedido> Pedidos { get; set; }        // Tabla de pedidos
+        public DbSet<DetallePedido> DetallePedidos { get; set; } // Tabla de detalles de pedido
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
